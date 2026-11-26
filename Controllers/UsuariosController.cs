@@ -20,13 +20,13 @@ namespace ProjetoPortifolio.Api.Controllers
         public async Task<IActionResult> Login(Usuario user)
         {
             var usuarioEncontrado = await _context.Usuarios
-                .FirstOrDefaultAsync(u => u.User == user.User && u.Senha == user.Senha);
+                .FirstOrDefaultAsync(u => u.Username == user.Username && u.Username == user.Username);
 
             if (usuarioEncontrado == null)
                 return Unauthorized("Credenciais inválidas");
 
             
-            return Ok(new { User = usuarioEncontrado.User });
+            return Ok(new { User = usuarioEncontrado.Username });
         }
     }
 } 
